@@ -33,8 +33,8 @@ export const PLATFORM_LABELS: Record<
     detectedBadge: { en: "macOS · Apple Silicon detected", ru: "Определена macOS · Apple Silicon" },
     cta: { en: "Download for Mac", ru: "Скачать для Mac" },
     subtitle: {
-      en: "Universal SwiftUI app with native veil-core for M1–M4 Macs.",
-      ru: "Нативное SwiftUI-приложение с Rust-ядром veil-core для Mac M1–M4.",
+      en: "Universal SwiftUI app with native veil-core for M1–M6 Macs.",
+      ru: "Нативное SwiftUI-приложение с Rust-ядром veil-core для Mac M1–M6.",
     },
   },
   "macos-x64": {

@@ -39,13 +39,22 @@ export function DownloadHubClient({
   }, [searchParams, setSimulatedPlatform]);
 
   const handleSelectPreview = (key: string | null) => {
-    setActivePreview(key);
-    setSimulatedPlatform(key);
+    const parsed = key ? parsePlatformOverride(key) : null;
+    if (!parsed || parsed.platformKey === detectedPlatform.platformKey) {
+      setActivePreview(null);
+      setSimulatedPlatform(null);
+      return;
+    }
+    setActivePreview(parsed.platformKey);
+    setSimulatedPlatform(parsed.platformKey);
   };
 
   const activePlatform =
     (activePreview ? parsePlatformOverride(activePreview) : null) ?? platform;
 
+  const isOverridden = activePlatform.platformKey !== detectedPlatform.platformKey;
+  const detectedLabelInfo =
+    PLATFORM_LABELS[detectedPlatform.platformKey] ?? PLATFORM_LABELS.unknown;
   const labelInfo = PLATFORM_LABELS[activePlatform.platformKey] ?? PLATFORM_LABELS.unknown;
   const resolved = resolveDownloadForPlatform(activePlatform.platformKey, releases);
 
@@ -66,40 +75,49 @@ export function DownloadHubClient({
 
         {/* Clean OS detection panel */}
         <div className="veil-panel rounded-2xl overflow-hidden">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 px-6 py-3.5 border-b border-[var(--border)] text-[12.5px]">
-            <div className="flex items-center gap-3 flex-wrap">
-              <span className="font-mono text-[var(--fg)]">{t(labelInfo.detectedBadge, lang)}</span>
-              {activePreview ? (
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 px-5 sm:px-6 py-3 border-b border-[var(--border)] text-[12.5px]">
+            <div className="flex items-center gap-2.5 flex-wrap min-h-[28px]">
+              <span className="font-mono text-[12px] text-[var(--fg-muted)]">
+                {isOverridden
+                  ? lang === "ru"
+                    ? "Предпросмотр платформы"
+                    : "Platform preview"
+                  : t(labelInfo.detectedBadge, lang)}
+              </span>
+              {isOverridden ? (
                 <button
                   type="button"
                   onClick={() => handleSelectPreview(null)}
-                  className="inline-flex items-center gap-1 text-[var(--fg-muted)] hover:text-[var(--fg)] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--surface-2)] text-[11.5px] font-mono text-[var(--fg)] hover:border-[var(--fg-faint)] transition-colors cursor-pointer"
                 >
-                  <RotateCcw size={12} />
-                  <span>
-                    {lang === "ru"
-                      ? `Сбросить (${detectedPlatform.os})`
-                      : `Reset (${detectedPlatform.os})`}
-                  </span>
+                  <RotateCcw size={11} />
+                  <span>{t(detectedLabelInfo.short, lang)}</span>
                 </button>
               ) : null}
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[var(--surface-2)]/70 border border-[var(--border)] self-start lg:self-auto">
               {PREVIEW_OPTIONS.map((opt) => {
                 const selected = activePlatform.platformKey === opt.key;
+                const isDetected = detectedPlatform.platformKey === opt.key;
                 return (
                   <button
                     key={opt.key}
                     type="button"
                     onClick={() => handleSelectPreview(opt.key)}
-                    className={`px-2.5 py-1 rounded-md text-[12px] cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[12px] transition-colors cursor-pointer ${
                       selected
-                        ? "bg-[var(--accent-bg)] text-[var(--accent-fg)] font-medium"
-                        : "text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--surface-2)]"
+                        ? "bg-[var(--accent-bg)] text-[var(--accent-fg)] font-medium shadow-xs"
+                        : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
                     }`}
                   >
-                    {opt.label}
+                    {isDetected && !selected ? (
+                      <span
+                        className="w-1.5 h-1.5 rounded-full bg-[var(--fg-muted)]"
+                        aria-hidden="true"
+                      />
+                    ) : null}
+                    <span>{opt.label}</span>
                   </button>
                 );
               })}
@@ -185,7 +203,7 @@ export function DownloadHubClient({
           <div className="flex flex-wrap gap-3">
             <Link href="/get?os=macos-arm64" className="veil-btn-primary">
               <ArrowDownToLine size={15} />
-              <span>Apple Silicon (M1–M4)</span>
+              <span>Apple Silicon (M1–M6)</span>
               <span className="font-mono text-[12px] opacity-65">
                 {formatBytes(releases.macos.arm64Size, lang)}
               </span>
