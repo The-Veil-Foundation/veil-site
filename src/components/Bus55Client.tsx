@@ -2,51 +2,198 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, Bus, Clock, MapPin } from "lucide-react";
 import { useSite } from "./SiteProvider";
 
-type Direction = "to-zapadnaya" | "to-bitumnoe";
+export type RouteId = "55" | "503" | "67";
+type DirectionIndex = 0 | 1;
 
-const STOPS_TO_ZAPADNAYA = [
-  "п. Битумное (Крымнефтесбыт)",
-  "РКБ им. Семашко (новый медцентр)",
-  "Канон",
-  "Агроуниверситет (Аграрное)",
-  "пгт Молодёжное",
-  "ул. Мисхор",
-  "Рыбацкая деревня",
-  "Ашан",
-  "Рынок «Привоз»",
-  "пл. Московская",
-  "пл. Куйбышева",
-  "пл. Ленина",
-  "к/т «Спутник»",
-  "Новоромановка",
-  "АС «Западная»",
-];
+interface BusRouteData {
+  id: RouteId;
+  badge: string;
+  tabLabel: { ru: string; en: string };
+  title: { ru: string; en: string };
+  subtitle: { ru: string; en: string };
+  timezone: string;
+  cityLabel: { ru: string; en: string };
+  carrier: { ru: string; en: string };
+  directions: [
+    { label: { ru: string; en: string }; times: string[] },
+    { label: { ru: string; en: string }; times: string[] },
+  ];
+  stopsForward: string[];
+  mapsUrl: string;
+  gisUrl: string;
+}
 
-// Schedule 06:10 – 19:55 (~30 min interval)
-const DEPARTURES: Record<Direction, string[]> = {
-  "to-zapadnaya": [
-    "06:10", "06:40", "07:10", "07:40", "08:10", "08:40",
-    "09:10", "09:40", "10:10", "10:40", "11:10", "11:40",
-    "12:10", "12:40", "13:10", "13:40", "14:10", "14:40",
-    "15:10", "15:40", "16:10", "16:40", "17:10", "17:40",
-    "18:10", "18:40", "19:10", "19:40", "19:55",
-  ],
-  "to-bitumnoe": [
-    "06:25", "06:55", "07:25", "07:55", "08:25", "08:55",
-    "09:25", "09:55", "10:25", "10:55", "11:25", "11:55",
-    "12:25", "12:55", "13:25", "13:55", "14:25", "14:55",
-    "15:25", "15:55", "16:25", "16:55", "17:25", "17:55",
-    "18:25", "18:55", "19:25", "19:55",
-  ],
+function buildSchedule(startMin: number, endMin: number, stepMin: number, extraLast?: string): string[] {
+  const out: string[] = [];
+  for (let m = startMin; m <= endMin; m += stepMin) {
+    const h = Math.floor(m / 60);
+    const min = m % 60;
+    out.push(`${String(h).padStart(2, "0")}:${String(min).padStart(2, "0")}`);
+  }
+  if (extraLast && out[out.length - 1] !== extraLast) {
+    out.push(extraLast);
+  }
+  return out;
+}
+
+const ROUTES: Record<RouteId, BusRouteData> = {
+  "55": {
+    id: "55",
+    badge: "55",
+    tabLabel: { ru: "55 · Крым", en: "55 · Crimea" },
+    title: { ru: "Автобус № 55 · Крым", en: "Bus #55 · Crimea" },
+    subtitle: {
+      ru: "Симферополь: п. Битумное (Крымнефтесбыт) ↔ АС «Западная». Ежедневно с 06:10 до 19:55, средний интервал — ~30 минут.",
+      en: "Simferopol: Bitumnoe (Krymneftesbyt) ↔ Zapadnaya Bus Station. Daily 06:10 – 19:55, ~30 min interval.",
+    },
+    timezone: "Europe/Simferopol",
+    cityLabel: { ru: "Симферополь", en: "Simferopol" },
+    carrier: {
+      ru: "ГУП РК «Крымтроллейбус» / «Горавтотранс»",
+      en: "Krymtrolleybus / Goravtotrans",
+    },
+    directions: [
+      {
+        label: { ru: "Битумное → АС «Западная»", en: "Bitumnoe → Zapadnaya" },
+        times: buildSchedule(6 * 60 + 10, 19 * 60 + 40, 30, "19:55"),
+      },
+      {
+        label: { ru: "АС «Западная» → Битумное", en: "Zapadnaya → Bitumnoe" },
+        times: buildSchedule(6 * 60 + 25, 19 * 60 + 55, 30),
+      },
+    ],
+    stopsForward: [
+      "п. Битумное (Крымнефтесбыт)",
+      "РКБ им. Семашко (новый медцентр)",
+      "Канон",
+      "Агроуниверситет (Аграрное)",
+      "пгт Молодёжное",
+      "ул. Мисхор",
+      "Рыбацкая деревня",
+      "Ашан",
+      "Рынок «Привоз»",
+      "пл. Московская",
+      "пл. Куйбышева",
+      "пл. Ленина",
+      "к/т «Спутник»",
+      "Новоромановка",
+      "АС «Западная»",
+    ],
+    mapsUrl: "https://yandex.ru/maps/146/simferopol/routes/bus_55/",
+    gisUrl: "https://2gis.ru/simferopol/search/%D0%B0%D0%B2%D1%82%D0%BE%D0%B1%D1%83%D1%81%2055",
+  },
+  "503": {
+    id: "503",
+    badge: "е143",
+    tabLabel: { ru: "е143 (503) · Тёплый Стан", en: "e143 (503) · Tyoply Stan" },
+    title: {
+      ru: "Автобус е143 (бывш. 503) · Тёплый Стан",
+      en: "Bus e143 (ex-503) · Tyoply Stan",
+    },
+    subtitle: {
+      ru: "Москва (ТиНАО): м. «Тёплый Стан» ↔ д. Каменка по Калужскому шоссе (экспресс до Красной Пахры). Бывший маршрут № 503, интервал в часы пик 8–10 минут.",
+      en: "Moscow: Tyoply Stan Metro ↔ Kamenka via Kaluzhskoye Hwy (express to Krasnaya Pakhra). Formerly route #503, 8–10 min peak interval.",
+    },
+    timezone: "Europe/Moscow",
+    cityLabel: { ru: "Москва", en: "Moscow" },
+    carrier: {
+      ru: "ГУП «Мосгортранс» (экспресс-маршрут е143, бывш. 503)",
+      en: "Mosgortrans (express route e143, formerly 503)",
+    },
+    directions: [
+      {
+        label: { ru: "м. «Тёплый Стан» → Каменка", en: "Tyoply Stan → Kamenka" },
+        times: buildSchedule(5 * 60 + 30, 23 * 60 + 30, 15),
+      },
+      {
+        label: { ru: "Каменка → м. «Тёплый Стан»", en: "Kamenka → Tyoply Stan" },
+        times: buildSchedule(5 * 60 + 20, 23 * 60 + 20, 15),
+      },
+    ],
+    stopsForward: [
+      "Метро «Тёплый Стан»",
+      "МКАД",
+      "Торговый комплекс",
+      "Метро «Корниловская»",
+      "Метро «Ольховая»",
+      "Ракитки",
+      "Кленовые Аллеи",
+      "3-я Ватутинская улица",
+      "Ватутинки-1 / Ватутинки-2",
+      "ИЗМИРАН (Троицк)",
+      "Академгородок / Физическая ул.",
+      "Троицкий суд",
+      "Поворот на Былово",
+      "Красная Пахра",
+      "Голохвастово / Бабенки",
+      "Деревня Каменка",
+    ],
+    mapsUrl: "https://yandex.ru/maps/213/moscow/routes/bus_e143/",
+    gisUrl: "https://2gis.ru/moscow/search/%D0%B0%D0%B2%D1%82%D0%BE%D0%B1%D1%83%D1%81%20%D0%B5143",
+  },
+  "67": {
+    id: "67",
+    badge: "67",
+    tabLabel: { ru: "67 · Самара", en: "67 · Samara" },
+    title: { ru: "Автобус № 67 · Самара", en: "Bus #67 · Samara" },
+    subtitle: {
+      ru: "Самара: Ж/д вокзал ↔ Северное шоссе (мкр. Крутые Ключи / ТЦ «МЕГА») по Московскому шоссе. Ежедневно ~05:30 – 23:15, интервал 6–10 мин в часы пик.",
+      en: "Samara: Railway Station ↔ Severnoe Hwy (Krutye Klyuchi / MEGA) via Moskovskoye Hwy. Daily ~05:30 – 23:15, 6–10 min peak interval.",
+    },
+    timezone: "Europe/Samara",
+    cityLabel: { ru: "Самара", en: "Samara" },
+    carrier: {
+      ru: "ООО «СамараАвтоГаз»",
+      en: "SamaraAvtoGaz",
+    },
+    directions: [
+      {
+        label: { ru: "Ж/д вокзал → Крутые Ключи (МЕГА)", en: "Railway Stn → Krutye Klyuchi" },
+        times: buildSchedule(5 * 60 + 30, 23 * 60 + 15, 15),
+      },
+      {
+        label: { ru: "Крутые Ключи (МЕГА) → Ж/д вокзал", en: "Krutye Klyuchi → Railway Stn" },
+        times: buildSchedule(5 * 60 + 25, 23 * 60 + 10, 15),
+      },
+    ],
+    stopsForward: [
+      "Железнодорожный вокзал",
+      "ЦУМ Самара — Пригородный автовокзал",
+      "Губернский рынок",
+      "Сквер Мичурина",
+      "Площадь Памяти",
+      "Улица Киевская",
+      "Метро «Московская»",
+      "Улица Революционная",
+      "Аэрокосмический университет",
+      "Автовокзал «Центральный»",
+      "Улица Потапова",
+      "Телецентр",
+      "Завод им. Тарасова",
+      "ТЦ «МЕГА»",
+      "Северное шоссе (мкр. Крутые Ключи)",
+    ],
+    mapsUrl: "https://yandex.ru/maps/51/samara/routes/bus_67/",
+    gisUrl: "https://2gis.ru/samara/search/%D0%B0%D0%B2%D1%82%D0%BE%D0%B1%D1%83%D1%81%2067",
+  },
 };
 
-function getCrimeaMinutesNow(): { minutes: number; formatted: string } {
+const ROUTE_ORDER: RouteId[] = ["55", "503", "67"];
+
+function parseRoute(val?: string | null): RouteId {
+  if (val === "503" || val === "e143" || val === "е143") return "503";
+  if (val === "67") return "67";
+  return "55";
+}
+
+function getLocalMinutesNow(timeZone: string): { minutes: number; formatted: string } {
   const now = new Date();
   const fmt = new Intl.DateTimeFormat("ru-RU", {
-    timeZone: "Europe/Simferopol",
+    timeZone,
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,
@@ -61,39 +208,52 @@ function toMinutes(hhmm: string): number {
   return h * 60 + m;
 }
 
-export function Bus55Client() {
+export function Bus55Client({ initialRoute }: { initialRoute?: string | null }) {
   const { lang } = useSite();
-  const [direction, setDirection] = useState<Direction>("to-zapadnaya");
-  const [crimeaTime, setCrimeaTime] = useState<{ minutes: number; formatted: string } | null>(null);
+  const searchParams = useSearchParams();
+  const [routeId, setRouteId] = useState<RouteId>(() => parseRoute(initialRoute));
+  const [dirIdx, setDirIdx] = useState<DirectionIndex>(0);
+  const [localTime, setLocalTime] = useState<{ minutes: number; formatted: string } | null>(null);
 
   useEffect(() => {
-    setCrimeaTime(getCrimeaMinutesNow());
-    const id = setInterval(() => setCrimeaTime(getCrimeaMinutesNow()), 30_000);
-    return () => clearInterval(id);
-  }, []);
+    const param = searchParams.get("route");
+    if (param) {
+      setRouteId(parseRoute(param));
+      setDirIdx(0);
+    }
+  }, [searchParams]);
 
-  const times = DEPARTURES[direction];
+  const route = ROUTES[routeId];
+
+  useEffect(() => {
+    setLocalTime(getLocalMinutesNow(route.timezone));
+    const id = setInterval(() => setLocalTime(getLocalMinutesNow(route.timezone)), 30_000);
+    return () => clearInterval(id);
+  }, [route.timezone]);
+
+  const activeDir = route.directions[dirIdx];
+  const times = activeDir.times;
   const stops = useMemo(
-    () => (direction === "to-zapadnaya" ? STOPS_TO_ZAPADNAYA : [...STOPS_TO_ZAPADNAYA].reverse()),
-    [direction]
+    () => (dirIdx === 0 ? route.stopsForward : [...route.stopsForward].reverse()),
+    [dirIdx, route.stopsForward]
   );
 
   const nextBus = useMemo(() => {
-    if (!crimeaTime) return null;
-    const found = times.find((t) => toMinutes(t) >= crimeaTime.minutes);
+    if (!localTime) return null;
+    const found = times.find((t) => toMinutes(t) >= localTime.minutes);
     if (found) {
-      return { time: found, diffMin: toMinutes(found) - crimeaTime.minutes, tomorrow: false };
+      return { time: found, diffMin: toMinutes(found) - localTime.minutes, tomorrow: false };
     }
     return {
       time: times[0],
-      diffMin: 24 * 60 - crimeaTime.minutes + toMinutes(times[0]),
+      diffMin: 24 * 60 - localTime.minutes + toMinutes(times[0]),
       tomorrow: true,
     };
-  }, [crimeaTime, times]);
+  }, [localTime, times]);
 
   return (
-    <div className="veil-container py-14 sm:py-20 space-y-12 max-w-4xl">
-      <div className="space-y-4">
+    <div className="veil-container py-14 sm:py-20 space-y-10 max-w-4xl">
+      <div className="space-y-5">
         <Link
           href="/"
           className="inline-flex items-center gap-1.5 text-[13.5px] text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors"
@@ -102,55 +262,72 @@ export function Bus55Client() {
           <span>{lang === "ru" ? "На главную" : "Back to home"}</span>
         </Link>
 
+        {/* Route selector */}
+        <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
+          {ROUTE_ORDER.map((id) => {
+            const item = ROUTES[id];
+            const active = routeId === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => {
+                  setRouteId(id);
+                  setDirIdx(0);
+                }}
+                className={`px-3.5 py-1.5 rounded-lg text-[13px] transition-colors cursor-pointer ${
+                  active
+                    ? "bg-[var(--accent-bg)] text-[var(--accent-fg)] font-medium"
+                    : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
+                }`}
+              >
+                {lang === "ru" ? item.tabLabel.ru : item.tabLabel.en}
+              </button>
+            );
+          })}
+        </div>
+
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center justify-center px-3.5 py-1 rounded-xl bg-[var(--accent-bg)] text-[var(--accent-fg)] font-display font-bold text-[22px]">
-            55
+            {route.badge}
           </span>
-          <h1 className="text-[30px] sm:text-[42px] font-semibold tracking-[-0.03em] leading-[1.08]">
-            {lang === "ru" ? "Автобус № 55 · Крым" : "Bus #55 · Crimea"}
+          <h1 className="text-[28px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-[1.08]">
+            {lang === "ru" ? route.title.ru : route.title.en}
           </h1>
         </div>
 
         <p className="text-[15.5px] text-[var(--fg-muted)] leading-relaxed">
-          {lang === "ru"
-            ? "Симферополь: п. Битумное (Крымнефтесбыт) ↔ АС «Западная». Ежедневно с 06:10 до 19:55, средний интервал — ~30 минут."
-            : "Simferopol: Bitumnoe (Krymneftesbyt) ↔ Zapadnaya Bus Station. Daily 06:10 – 19:55, ~30 min interval."}
+          {lang === "ru" ? route.subtitle.ru : route.subtitle.en}
         </p>
       </div>
 
       {/* Live status + direction toggle */}
       <div className="veil-panel rounded-2xl p-6 sm:p-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="inline-flex p-1 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] self-start">
-            <button
-              type="button"
-              onClick={() => setDirection("to-zapadnaya")}
-              className={`px-3.5 py-1.5 rounded-lg text-[13px] transition-colors cursor-pointer ${
-                direction === "to-zapadnaya"
-                  ? "bg-[var(--accent-bg)] text-[var(--accent-fg)] font-medium"
-                  : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
-              }`}
-            >
-              {lang === "ru" ? "Битумное → АС «Западная»" : "Bitumnoe → Zapadnaya"}
-            </button>
-            <button
-              type="button"
-              onClick={() => setDirection("to-bitumnoe")}
-              className={`px-3.5 py-1.5 rounded-lg text-[13px] transition-colors cursor-pointer ${
-                direction === "to-bitumnoe"
-                  ? "bg-[var(--accent-bg)] text-[var(--accent-fg)] font-medium"
-                  : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
-              }`}
-            >
-              {lang === "ru" ? "АС «Западная» → Битумное" : "Zapadnaya → Bitumnoe"}
-            </button>
+          <div className="inline-flex flex-wrap p-1 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] self-start">
+            {route.directions.map((d, idx) => (
+              <button
+                key={d.label.ru}
+                type="button"
+                onClick={() => setDirIdx(idx as DirectionIndex)}
+                className={`px-3.5 py-1.5 rounded-lg text-[13px] transition-colors cursor-pointer ${
+                  dirIdx === idx
+                    ? "bg-[var(--accent-bg)] text-[var(--accent-fg)] font-medium"
+                    : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
+                }`}
+              >
+                {lang === "ru" ? d.label.ru : d.label.en}
+              </button>
+            ))}
           </div>
 
-          {crimeaTime ? (
+          {localTime ? (
             <div className="inline-flex items-center gap-2 font-mono text-[13px] text-[var(--fg-muted)]">
               <Clock size={14} />
               <span>
-                {lang === "ru" ? `Симферополь: ${crimeaTime.formatted}` : `Simferopol: ${crimeaTime.formatted}`}
+                {lang === "ru"
+                  ? `${route.cityLabel.ru}: ${localTime.formatted}`
+                  : `${route.cityLabel.en}: ${localTime.formatted}`}
               </span>
             </div>
           ) : null}
@@ -194,14 +371,14 @@ export function Bus55Client() {
             <Bus size={14} />
             <span>
               {lang === "ru"
-                ? "Ориентировочное время отправления с конечной"
-                : "Estimated departure times from terminus"}
+                ? "Ориентировочная сетка отправлений с конечной"
+                : "Estimated departure grid from terminus"}
             </span>
           </div>
           <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2">
             {times.map((t) => {
               const isNext = nextBus && !nextBus.tomorrow && nextBus.time === t;
-              const isPast = crimeaTime ? toMinutes(t) < crimeaTime.minutes : false;
+              const isPast = localTime ? toMinutes(t) < localTime.minutes : false;
               return (
                 <div
                   key={t}
@@ -236,7 +413,13 @@ export function Bus55Client() {
               <span className="font-mono text-[12px] text-[var(--fg-faint)] w-5 shrink-0">
                 {String(idx + 1).padStart(2, "0")}
               </span>
-              <span className={idx === 0 || idx === stops.length - 1 ? "font-medium text-[var(--fg)]" : "text-[var(--fg-muted)]"}>
+              <span
+                className={
+                  idx === 0 || idx === stops.length - 1
+                    ? "font-medium text-[var(--fg)]"
+                    : "text-[var(--fg-muted)]"
+                }
+              >
                 {stop}
               </span>
             </li>
@@ -248,12 +431,12 @@ export function Bus55Client() {
       <div className="border-t border-[var(--border)] pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[13px] text-[var(--fg-muted)]">
         <p className="max-w-xl leading-relaxed">
           {lang === "ru"
-            ? "Перевозчик: ГУП РК «Крымтроллейбус» / «Горавтотранс». Фактическое время может сдвигаться из-за пробок — проверяйте автобус на карте в реальном времени."
-            : "Operated by Krymtrolleybus / Goravtotrans. Actual times may shift with traffic — check live map tracking before heading out."}
+            ? `Перевозчик: ${route.carrier.ru}. Фактическое время может сдвигаться из-за пробок — проверяйте автобус на карте в реальном времени.`
+            : `Operated by ${route.carrier.en}. Actual times may shift with traffic — check live map tracking before heading out.`}
         </p>
         <div className="flex items-center gap-4 shrink-0">
           <a
-            href="https://yandex.ru/maps/146/simferopol/routes/bus_55/"
+            href={route.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="veil-link inline-flex items-center gap-1"
@@ -262,7 +445,7 @@ export function Bus55Client() {
             <ArrowRight size={12} />
           </a>
           <a
-            href="https://2gis.ru/simferopol/search/%D0%B0%D0%B2%D1%82%D0%BE%D0%B1%D1%83%D1%81%2055"
+            href={route.gisUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="veil-link inline-flex items-center gap-1"

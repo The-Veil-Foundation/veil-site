@@ -1,12 +1,23 @@
-import React from "react";
+import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { Bus55Client } from "@/components/Bus55Client";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
-  title: "Автобус № 55 · Крым",
-  description: "Расписание 55 автобуса в Крыму (Симферополь: п. Битумное — АС «Западная»).",
+  title: "Расписание автобусов · 55, е143 (503), 67",
+  description: "Расписание автобусов № 55 (Крым), е143 / бывш. 503 (Тёплый Стан) и № 67 (Самара).",
 };
 
-export default function Bus55Page() {
-  return <Bus55Client />;
+export default async function Bus55Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ route?: string }>;
+}) {
+  const sp = await searchParams;
+  return (
+    <Suspense fallback={<div className="veil-container py-20 text-[var(--fg-muted)]">Загрузка расписания…</div>}>
+      <Bus55Client initialRoute={sp.route ?? null} />
+    </Suspense>
+  );
 }
