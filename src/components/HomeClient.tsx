@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Check, Copy } from "lucide-react";
+import { ArrowRight, Bus, Check, Copy } from "lucide-react";
 import { useSite } from "./SiteProvider";
 import { SmartDownloadHeroCard } from "./SmartDownloadHeroCard";
 import { AppShowcaseStage } from "./AppShowcaseStage";
@@ -137,6 +137,38 @@ export function HomeClient({ releases }: { releases: ReleasesSnapshot }) {
             </p>
             <div className="pt-2">
               <SmartDownloadHeroCard releases={releases} />
+            </div>
+
+            <div className="pt-4">
+              <Link
+                href="/bus55"
+                className="group w-full flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl bg-[var(--accent-bg)] text-[var(--accent-fg)] px-7 py-7 sm:px-10 sm:py-9 text-left hover:opacity-92 transition-opacity shadow-lg"
+              >
+                <div className="flex items-center gap-4 sm:gap-5">
+                  <span className="flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-2xl border border-current/20 font-display text-[26px] sm:text-[32px] font-bold">
+                    55
+                  </span>
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2 font-display text-[22px] sm:text-[30px] font-semibold tracking-[-0.025em] leading-tight">
+                      <Bus size={24} className="shrink-0" />
+                      <span>
+                        {lang === "ru"
+                          ? "Расписание 55 автобуса · Крым"
+                          : "Bus 55 Schedule · Crimea"}
+                      </span>
+                    </div>
+                    <div className="text-[14px] sm:text-[15px] opacity-75">
+                      {lang === "ru"
+                        ? "Симферополь · п. Битумное — АС «Западная» · 06:10 – 19:55 (~30 мин)"
+                        : "Simferopol · Bitumnoe — Zapadnaya · 06:10 – 19:55 (~30 min)"}
+                    </div>
+                  </div>
+                </div>
+                <ArrowRight
+                  size={28}
+                  className="shrink-0 transition-transform group-hover:translate-x-1"
+                />
+              </Link>
             </div>
           </div>
 
