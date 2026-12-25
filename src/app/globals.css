@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #050506;
+  --surface: #0e0e10;
+  --surface-2: #161619;
+  --surface-hover: #1e1e22;
+  --border: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --fg: #f5f5f7;
+  --fg-muted: #98989f;
+  --fg-faint: #63636a;
+  --accent-bg: #f5f5f7;
+  --accent-fg: #050506;
+  --accent-hover: #ffffff;
+  --ok: #34c759;
+  --ok-soft: rgba(52, 199, 89, 0.11);
+  --warn: #d4a72c;
+  --warn-soft: rgba(212, 167, 44, 0.11);
+  --danger: #e5534b;
+  --danger-soft: rgba(229, 83, 75, 0.11);
+  --nav-bg: rgba(5, 5, 6, 0.8);
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f7f7f8;
+  --surface-2: #ededf0;
+  --surface-hover: #e4e4e8;
+  --border: rgba(0, 0, 0, 0.085);
+  --border-strong: rgba(0, 0, 0, 0.17);
+  --fg: #111113;
+  --fg-muted: #58585f;
+  --fg-faint: #86868e;
+  --accent-bg: #111113;
+  --accent-fg: #ffffff;
+  --accent-hover: #27272a;
+  --ok: #1a8f3d;
+  --ok-soft: rgba(26, 143, 61, 0.1);
+  --warn: #9a6700;
+  --warn-soft: rgba(154, 103, 0, 0.1);
+  --danger: #cf222e;
+  --danger-soft: rgba(207, 34, 46, 0.1);
+  --nav-bg: rgba(255, 255, 255, 0.84);
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-display: "Unbounded Variable", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Noto Serif Variable", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  background-color: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+.font-display {
+  font-family: var(--font-display);
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.veil-container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: clamp(18px, 4vw, 40px);
+}
+
+.veil-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.veil-inset {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.veil-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--accent-bg);
+  color: var(--accent-fg);
+  font-weight: 500;
+  border-radius: 999px;
+  padding: 11px 22px;
+  font-size: 14.5px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  transition: background-color 140ms ease, opacity 140ms ease;
+  cursor: pointer;
+}
+
+.veil-btn-primary:hover {
+  background: var(--accent-hover);
+  opacity: 0.92;
+}
+
+.veil-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--fg);
+  font-weight: 500;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  transition: background-color 140ms ease, border-color 140ms ease;
+  cursor: pointer;
+}
+
+.veil-btn-secondary:hover {
+  background: var(--surface);
+  border-color: var(--fg-faint);
+}
+
+.veil-link {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 140ms ease;
+}
+
+.veil-link:hover {
+  text-decoration-color: var(--fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
