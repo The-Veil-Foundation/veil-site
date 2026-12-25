@@ -137,8 +137,8 @@ export function AutoDownloadClient({
                 <Link
                   href={
                     activePlatform.platformKey === "macos-arm64"
-                      ? "/get?os=macos-x64"
-                      : "/get?os=macos-arm64"
+                      ? "/get/macos-x64"
+                      : "/get/macos-arm64"
                   }
                   className="veil-btn-secondary"
                 >
@@ -147,7 +147,7 @@ export function AutoDownloadClient({
                     : "Apple Silicon"}
                 </Link>
               ) : activePlatform.os === "android" ? (
-                <Link href="/get?os=android-universal" className="veil-btn-secondary">
+                <Link href="/get/android-universal" className="veil-btn-secondary">
                   Universal APK
                 </Link>
               ) : null}
@@ -233,10 +233,10 @@ export function AutoDownloadClient({
                 <span>{lang === "ru" ? "Следить за veil-desktop" : "Follow veil-desktop"}</span>
                 <ExternalLink size={13} />
               </a>
-              <Link href="/get?os=macos-arm64" className="veil-btn-secondary">
+              <Link href="/get/macos-arm64" className="veil-btn-secondary">
                 macOS
               </Link>
-              <Link href="/get?os=android-arm64" className="veil-btn-secondary">
+              <Link href="/get/android-arm64" className="veil-btn-secondary">
                 Android APK
               </Link>
             </div>

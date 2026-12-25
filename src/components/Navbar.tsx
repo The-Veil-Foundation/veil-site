@@ -10,8 +10,10 @@ import { NAV_ITEMS, t } from "@/lib/i18n";
 
 export function Navbar() {
   const pathname = usePathname();
-  const { lang, setLang, theme, toggleTheme } = useSite();
+  const { lang, setLang, theme, toggleTheme, platform } = useSite();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const downloadHref =
+    platform.platformKey !== "unknown" ? `/get/${platform.platformKey}` : "/get";
 
   return (
     <header
@@ -79,7 +81,7 @@ export function Navbar() {
           </button>
 
           <Link
-            href="/get"
+            href={downloadHref}
             className="hidden sm:inline-flex items-center rounded-full bg-[var(--accent-bg)] text-[var(--accent-fg)] hover:opacity-90 px-3.5 py-1.5 text-[13px] font-medium transition-opacity"
           >
             {lang === "ru" ? "Скачать" : "Download"}
@@ -116,7 +118,7 @@ export function Navbar() {
               );
             })}
             <Link
-              href="/get"
+              href={downloadHref}
               onClick={() => setMobileOpen(false)}
               className="mt-3 veil-btn-primary text-center"
             >

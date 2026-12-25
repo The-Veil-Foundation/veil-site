@@ -27,7 +27,7 @@ export function SmartDownloadHeroCard({ releases }: { releases: ReleasesSnapshot
         <>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
-              href={`/get?os=${platform.platformKey}`}
+              href={`/get/${platform.platformKey}`}
               className="veil-btn-primary px-6 py-3 text-[15px]"
             >
               <ArrowDownToLine size={16} />
@@ -38,15 +38,15 @@ export function SmartDownloadHeroCard({ releases }: { releases: ReleasesSnapshot
               <Link
                 href={
                   platform.platformKey === "macos-arm64"
-                    ? "/get?os=macos-x64"
-                    : "/get?os=macos-arm64"
+                    ? "/get/macos-x64"
+                    : "/get/macos-arm64"
                 }
                 className="veil-btn-secondary py-2.5"
               >
                 {platform.platformKey === "macos-arm64" ? "Intel (x86_64)" : "Apple Silicon"}
               </Link>
             ) : isAndroid ? (
-              <Link href="/get?os=android-universal" className="veil-btn-secondary py-2.5">
+              <Link href="/get/android-universal" className="veil-btn-secondary py-2.5">
                 Universal APK
               </Link>
             ) : null}
@@ -141,11 +141,11 @@ export function SmartDownloadHeroCard({ releases }: { releases: ReleasesSnapshot
         </div>
       ) : (
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <Link href="/get?os=macos-arm64" className="veil-btn-primary px-6 py-3 text-[15px]">
+          <Link href="/get/macos-arm64" className="veil-btn-primary px-6 py-3 text-[15px]">
             <ArrowDownToLine size={16} />
             <span>{lang === "ru" ? "Скачать для Mac" : "Download for Mac"}</span>
           </Link>
-          <Link href="/get?os=android-arm64" className="veil-btn-secondary py-2.5">
+          <Link href="/get/android-arm64" className="veil-btn-secondary py-2.5">
             {lang === "ru" ? "Скачать для Android" : "Download for Android"}
           </Link>
         </div>

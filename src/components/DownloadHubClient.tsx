@@ -143,7 +143,7 @@ export function DownloadHubClient({
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               {resolved.available && resolved.url ? (
                 <>
-                  <Link href={`/get?os=${activePlatform.platformKey}`} className="veil-btn-primary">
+                  <Link href={`/get/${activePlatform.platformKey}`} className="veil-btn-primary">
                     <ArrowDownToLine size={15} />
                     <span>{t(labelInfo.cta, lang)}</span>
                   </Link>
@@ -177,7 +177,7 @@ export function DownloadHubClient({
                     <span>veil-desktop</span>
                     <ExternalLink size={13} />
                   </a>
-                  <Link href="/get?os=android-arm64" className="veil-btn-secondary">
+                  <Link href="/get/android-arm64" className="veil-btn-secondary">
                     {lang === "ru" ? "Android APK" : "Android APK"}
                   </Link>
                 </>
@@ -201,14 +201,14 @@ export function DownloadHubClient({
 
         <div className="lg:col-span-8 space-y-6">
           <div className="flex flex-wrap gap-3">
-            <Link href="/get?os=macos-arm64" className="veil-btn-primary">
+            <Link href="/get/macos-arm64" className="veil-btn-primary">
               <ArrowDownToLine size={15} />
               <span>Apple Silicon (M1–M6)</span>
               <span className="font-mono text-[12px] opacity-65">
                 {formatBytes(releases.macos.arm64Size, lang)}
               </span>
             </Link>
-            <Link href="/get?os=macos-x64" className="veil-btn-secondary">
+            <Link href="/get/macos-x64" className="veil-btn-secondary">
               <ArrowDownToLine size={14} />
               <span>Intel (x86_64)</span>
               <span className="font-mono text-[12px] text-[var(--fg-muted)]">
@@ -249,20 +249,20 @@ export function DownloadHubClient({
         <div className="lg:col-span-8 flex flex-col sm:flex-row gap-8 items-start justify-between">
           <div className="space-y-6 flex-1">
             <div className="flex flex-wrap gap-3">
-              <Link href="/get?os=android-arm64" className="veil-btn-primary">
+              <Link href="/get/android-arm64" className="veil-btn-primary">
                 <ArrowDownToLine size={15} />
                 <span>arm64-v8a</span>
                 <span className="font-mono text-[12px] opacity-65">
                   {formatBytes(releases.android.arm64Size, lang)}
                 </span>
               </Link>
-              <Link href="/get?os=android-universal" className="veil-btn-secondary">
+              <Link href="/get/android-universal" className="veil-btn-secondary">
                 <span>Universal</span>
                 <span className="font-mono text-[12px] text-[var(--fg-muted)]">
                   {formatBytes(releases.android.universalSize, lang)}
                 </span>
               </Link>
-              <Link href="/get?os=android-armv7" className="veil-btn-secondary">
+              <Link href="/get/android-armv7" className="veil-btn-secondary">
                 <span>armeabi-v7a (32-bit)</span>
               </Link>
             </div>
