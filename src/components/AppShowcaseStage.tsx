@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useSite } from "./SiteProvider";
-import { IPhone17Mockup, PixelMockup } from "./DeviceMockup";
+import { IPhone17Mockup, PixelMockup, StageImage } from "./DeviceMockup";
 
 type StageDevice = "macos" | "android" | "ios";
 
@@ -41,6 +41,13 @@ export function AppShowcaseStage() {
         ? "/images/ios-ru.webp"
         : "/images/ios-en.webp";
 
+  useEffect(() => {
+    for (const url of [macSrc, androidSrc, iosSrc]) {
+      const img = new window.Image();
+      img.src = url;
+    }
+  }, [macSrc, androidSrc, iosSrc]);
+
   const tabs: { id: StageDevice; label: string }[] = [
     { id: "macos", label: "macOS" },
     { id: "android", label: "Android" },
@@ -52,11 +59,13 @@ export function AppShowcaseStage() {
       <div className="flex items-center justify-center min-h-[380px] sm:min-h-[560px]">
         {device === "macos" ? (
           <div className="w-full max-w-[900px] mx-auto">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <StageImage
               src={macSrc}
               alt={lang === "ru" ? "Окно Veil на macOS" : "Veil macOS app window"}
-              className="w-full h-auto block mx-auto"
+              theme={theme}
+              aspectClass="aspect-[1954/1468]"
+              surfaceClass="bg-transparent"
+              imgClass="w-full h-full object-contain block mx-auto"
             />
           </div>
         ) : device === "android" ? (

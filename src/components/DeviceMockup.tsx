@@ -1,11 +1,75 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 interface DeviceMockupProps {
   src: string;
   alt: string;
   theme?: "dark" | "light";
+}
+
+interface StageImageProps {
+  src: string;
+  alt: string;
+  theme?: "dark" | "light";
+  aspectClass: string;
+  roundedClass?: string;
+  surfaceClass?: string;
+  imgClass?: string;
+}
+
+export function StageImage({
+  src,
+  alt,
+  theme = "dark",
+  aspectClass,
+  roundedClass = "",
+  surfaceClass,
+  imgClass = "block w-full h-full object-cover",
+}: StageImageProps) {
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+  const isLoaded = loadedSrc === src;
+
+  useEffect(() => {
+    const el = imgRef.current;
+    if (el && el.complete && el.naturalWidth > 0) {
+      setLoadedSrc(src);
+    }
+  }, [src]);
+
+  const bg =
+    surfaceClass ?? (theme === "light" ? "bg-[#f4f5f8]" : "bg-[#0d0f14]");
+  const ringTrack =
+    theme === "light" ? "border-black/10" : "border-white/10";
+  const ringArc =
+    theme === "light" ? "border-t-black/60" : "border-t-white/75";
+
+  return (
+    <div className={`relative w-full overflow-hidden ${aspectClass} ${roundedClass} ${bg}`}>
+      {!isLoaded && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 flex items-center justify-center"
+        >
+          <span
+            className={`h-6 w-6 rounded-full border-2 ${ringTrack} ${ringArc} animate-spin`}
+          />
+        </div>
+      )}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        ref={imgRef}
+        src={src}
+        alt={alt}
+        onLoad={() => setLoadedSrc(src)}
+        onError={() => setLoadedSrc(src)}
+        className={`${imgClass} transition-opacity duration-200 ${
+          isLoaded ? "opacity-100" : "opacity-0"
+        }`}
+      />
+    </div>
+  );
 }
 
 /**
@@ -58,8 +122,12 @@ export function PixelMockup({ src, alt, theme = "dark" }: DeviceMockupProps) {
 
           {/* Display viewport */}
           <div className="relative rounded-[32px] overflow-hidden bg-black">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src} alt={alt} className="block w-full h-auto" />
+            <StageImage
+              src={src}
+              alt={alt}
+              theme={theme}
+              aspectClass="aspect-[1080/2400]"
+            />
 
             {/* Pixel centered punch-hole camera */}
             <div
@@ -154,8 +222,12 @@ export function IPhone17Mockup({ src, alt, theme = "dark" }: DeviceMockupProps) 
         <div className="relative rounded-[45.5px] bg-[#060608] p-[7px]">
           {/* Display viewport */}
           <div className="relative rounded-[39px] overflow-hidden bg-black">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src} alt={alt} className="block w-full h-auto" />
+            <StageImage
+              src={src}
+              alt={alt}
+              theme={theme}
+              aspectClass="aspect-[1206/2622]"
+            />
 
             {/* iPhone 17 Dynamic Island */}
             <div

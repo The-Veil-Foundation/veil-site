@@ -138,80 +138,6 @@ export function HomeClient({ releases }: { releases: ReleasesSnapshot }) {
             <div className="pt-2">
               <SmartDownloadHeroCard releases={releases} />
             </div>
-
-            <div className="pt-4 space-y-3">
-              <Link
-                href="/bus55?route=55"
-                className="group w-full flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl bg-[var(--accent-bg)] text-[var(--accent-fg)] px-7 py-7 sm:px-10 sm:py-9 text-left hover:opacity-92 transition-opacity shadow-lg"
-              >
-                <div className="flex items-center gap-4 sm:gap-5">
-                  <span className="flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-2xl border border-current/20 font-display text-[26px] sm:text-[32px] font-bold">
-                    55
-                  </span>
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2 font-display text-[22px] sm:text-[30px] font-semibold tracking-[-0.025em] leading-tight">
-                      <Bus size={24} className="shrink-0" />
-                      <span>
-                        {lang === "ru"
-                          ? "Расписание 55 автобуса · Крым"
-                          : "Bus 55 Schedule · Crimea"}
-                      </span>
-                    </div>
-                    <div className="text-[14px] sm:text-[15px] opacity-75">
-                      {lang === "ru"
-                        ? "Симферополь · п. Битумное — АС «Западная» · 06:10 – 19:55 (~30 мин)"
-                        : "Simferopol · Bitumnoe — Zapadnaya · 06:10 – 19:55 (~30 min)"}
-                    </div>
-                  </div>
-                </div>
-                <ArrowRight
-                  size={28}
-                  className="shrink-0 transition-transform group-hover:translate-x-1"
-                />
-              </Link>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
-                <Link
-                  href="/bus55?route=503"
-                  className="group veil-panel rounded-2xl px-5 py-4 flex items-center justify-between gap-4 hover:border-[var(--fg-faint)] transition-colors"
-                >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <span className="flex h-11 px-2.5 shrink-0 items-center justify-center rounded-xl bg-[var(--surface-2)] border border-[var(--border)] font-display text-[15px] font-bold">
-                      е143
-                    </span>
-                    <div className="min-w-0">
-                      <div className="font-medium text-[15px] truncate">
-                        {lang === "ru" ? "Тёплый Стан · бывш. 503" : "Tyoply Stan · ex-503"}
-                      </div>
-                      <div className="text-[12.5px] text-[var(--fg-muted)] truncate">
-                        {lang === "ru" ? "м. Тёплый Стан ↔ Каменка · 8–10 мин" : "Tyoply Stan ↔ Kamenka · 8–10 min"}
-                      </div>
-                    </div>
-                  </div>
-                  <ArrowRight size={18} className="shrink-0 text-[var(--fg-muted)] group-hover:translate-x-0.5 transition-transform" />
-                </Link>
-
-                <Link
-                  href="/bus55?route=67"
-                  className="group veil-panel rounded-2xl px-5 py-4 flex items-center justify-between gap-4 hover:border-[var(--fg-faint)] transition-colors"
-                >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--surface-2)] border border-[var(--border)] font-display text-[17px] font-bold">
-                      67
-                    </span>
-                    <div className="min-w-0">
-                      <div className="font-medium text-[15px] truncate">
-                        {lang === "ru" ? "Автобус 67 · Самара" : "Bus 67 · Samara"}
-                      </div>
-                      <div className="text-[12.5px] text-[var(--fg-muted)] truncate">
-                        {lang === "ru" ? "Ж/д вокзал ↔ Крутые Ключи (МЕГА)" : "Railway Stn ↔ Krutye Klyuchi (MEGA)"}
-                      </div>
-                    </div>
-                  </div>
-                  <ArrowRight size={18} className="shrink-0 text-[var(--fg-muted)] group-hover:translate-x-0.5 transition-transform" />
-                </Link>
-              </div>
-            </div>
           </div>
 
           <AppShowcaseStage />
@@ -468,6 +394,94 @@ export function HomeClient({ releases }: { releases: ReleasesSnapshot }) {
               </a>
               <Link href="/support" className="veil-link text-[14px] text-[var(--fg-muted)] hover:text-[var(--fg)]">
                 {lang === "ru" ? "Частые вопросы" : "FAQ & Support"}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* BUS SCHEDULE */}
+      <section className="py-20 border-t border-[var(--border)]">
+        <div className="veil-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <div className="lg:col-span-4 space-y-2">
+            <h2 className="text-[24px] sm:text-[28px] font-semibold tracking-[-0.03em] leading-tight">
+              {lang === "ru" ? "Расписание автобусов" : "Bus schedules"}
+            </h2>
+            <p className="text-[14px] text-[var(--fg-muted)]">
+              {lang === "ru" ? "Крым · Москва · Самара" : "Crimea · Moscow · Samara"}
+            </p>
+          </div>
+
+          <div className="lg:col-span-8 space-y-3">
+            <Link
+              href="/bus55?route=55"
+              className="group w-full flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl bg-[var(--accent-bg)] text-[var(--accent-fg)] px-7 py-7 sm:px-9 sm:py-8 text-left hover:opacity-92 transition-opacity shadow-lg"
+            >
+              <div className="flex items-center gap-4 sm:gap-5">
+                <span className="flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-2xl border border-current/20 font-display text-[26px] sm:text-[32px] font-bold">
+                  55
+                </span>
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 font-display text-[20px] sm:text-[26px] font-semibold tracking-[-0.025em] leading-tight">
+                    <Bus size={22} className="shrink-0" />
+                    <span>
+                      {lang === "ru"
+                        ? "Расписание 55 автобуса · Крым"
+                        : "Bus 55 Schedule · Crimea"}
+                    </span>
+                  </div>
+                  <div className="text-[14px] sm:text-[15px] opacity-75">
+                    {lang === "ru"
+                      ? "Симферополь · п. Битумное — АС «Западная» · 06:10 – 19:55 (~30 мин)"
+                      : "Simferopol · Bitumnoe — Zapadnaya · 06:10 – 19:55 (~30 min)"}
+                  </div>
+                </div>
+              </div>
+              <ArrowRight
+                size={26}
+                className="shrink-0 transition-transform group-hover:translate-x-1"
+              />
+            </Link>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+              <Link
+                href="/bus55?route=503"
+                className="group veil-panel rounded-2xl px-5 py-4 flex items-center justify-between gap-4 hover:border-[var(--fg-faint)] transition-colors"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <span className="flex h-11 px-2.5 shrink-0 items-center justify-center rounded-xl bg-[var(--surface-2)] border border-[var(--border)] font-display text-[15px] font-bold">
+                    е143
+                  </span>
+                  <div className="min-w-0">
+                    <div className="font-medium text-[15px] truncate">
+                      {lang === "ru" ? "Тёплый Стан · бывш. 503" : "Tyoply Stan · ex-503"}
+                    </div>
+                    <div className="text-[12.5px] text-[var(--fg-muted)] truncate">
+                      {lang === "ru" ? "м. Тёплый Стан ↔ Каменка · 8–10 мин" : "Tyoply Stan ↔ Kamenka · 8–10 min"}
+                    </div>
+                  </div>
+                </div>
+                <ArrowRight size={18} className="shrink-0 text-[var(--fg-muted)] group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+
+              <Link
+                href="/bus55?route=67"
+                className="group veil-panel rounded-2xl px-5 py-4 flex items-center justify-between gap-4 hover:border-[var(--fg-faint)] transition-colors"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--surface-2)] border border-[var(--border)] font-display text-[17px] font-bold">
+                    67
+                  </span>
+                  <div className="min-w-0">
+                    <div className="font-medium text-[15px] truncate">
+                      {lang === "ru" ? "Автобус 67 · Самара" : "Bus 67 · Samara"}
+                    </div>
+                    <div className="text-[12.5px] text-[var(--fg-muted)] truncate">
+                      {lang === "ru" ? "Ж/д вокзал ↔ Крутые Ключи (МЕГА)" : "Railway Stn ↔ Krutye Klyuchi (MEGA)"}
+                    </div>
+                  </div>
+                </div>
+                <ArrowRight size={18} className="shrink-0 text-[var(--fg-muted)] group-hover:translate-x-0.5 transition-transform" />
               </Link>
             </div>
           </div>
