@@ -16,7 +16,14 @@ export function AppShowcaseStage() {
     else setDevice("macos");
   }, [platform.os]);
 
-  const macSrc = lang === "ru" ? "/images/macos-ru.png" : "/images/macos-en.png";
+  const macSrc =
+    theme === "light"
+      ? lang === "ru"
+        ? "/images/macos-light-ru.png"
+        : "/images/macos-light-en.png"
+      : lang === "ru"
+        ? "/images/macos-ru.png"
+        : "/images/macos-en.png";
   const androidSrc =
     theme === "light"
       ? lang === "ru"
