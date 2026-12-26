@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useSite } from "./SiteProvider";
-import { IPhone17Mockup, PixelMockup, StageImage } from "./DeviceMockup";
+import { StageImage } from "./DeviceMockup";
 
 type StageDevice = "macos" | "android" | "ios";
 
@@ -16,30 +16,9 @@ export function AppShowcaseStage() {
     else setDevice("macos");
   }, [platform.os]);
 
-  const macSrc =
-    theme === "light"
-      ? lang === "ru"
-        ? "/images/macos-light-ru.png"
-        : "/images/macos-light-en.png"
-      : lang === "ru"
-        ? "/images/macos-ru.png"
-        : "/images/macos-en.png";
-  const androidSrc =
-    theme === "light"
-      ? lang === "ru"
-        ? "/images/android-light.png"
-        : "/images/android-light-en.png"
-      : lang === "ru"
-        ? "/images/android-dark.png"
-        : "/images/android-dark-en.png";
-  const iosSrc =
-    theme === "light"
-      ? lang === "ru"
-        ? "/images/ios-light-ru.webp"
-        : "/images/ios-light-en.webp"
-      : lang === "ru"
-        ? "/images/ios-ru.webp"
-        : "/images/ios-en.webp";
+  const macSrc = lang === "ru" ? "/images/banner-macos-ru.webp" : "/images/banner-macos-en.webp";
+  const androidSrc = lang === "ru" ? "/images/banner-android-ru.webp" : "/images/banner-android-en.webp";
+  const iosSrc = lang === "ru" ? "/images/banner-ios-ru.webp" : "/images/banner-ios-en.webp";
 
   useEffect(() => {
     for (const url of [macSrc, androidSrc, iosSrc]) {
@@ -47,6 +26,22 @@ export function AppShowcaseStage() {
       img.src = url;
     }
   }, [macSrc, androidSrc, iosSrc]);
+
+  const currentSrc =
+    device === "macos" ? macSrc : device === "android" ? androidSrc : iosSrc;
+
+  const currentAlt =
+    device === "macos"
+      ? lang === "ru"
+        ? "Veil для macOS"
+        : "Veil for macOS"
+      : device === "android"
+        ? lang === "ru"
+          ? "Veil для Android"
+          : "Veil for Android"
+        : lang === "ru"
+          ? "Veil для iOS"
+          : "Veil for iOS";
 
   const tabs: { id: StageDevice; label: string }[] = [
     { id: "macos", label: "macOS" },
@@ -56,43 +51,25 @@ export function AppShowcaseStage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-center min-h-[380px] sm:min-h-[560px]">
-        {device === "macos" ? (
-          <div className="w-full max-w-[900px] mx-auto">
-            <StageImage
-              src={macSrc}
-              alt={lang === "ru" ? "Окно Veil на macOS" : "Veil macOS app window"}
-              theme={theme}
-              aspectClass="aspect-[1954/1468]"
-              surfaceClass="bg-transparent"
-              imgClass="w-full h-full object-contain block mx-auto"
-            />
-          </div>
-        ) : device === "android" ? (
-          <div className="py-2 flex justify-center">
-            <PixelMockup
-              src={androidSrc}
-              theme={theme}
-              alt={
-                lang === "ru"
-                  ? "Veil для Android на Google Pixel"
-                  : "Veil for Android on Google Pixel"
-              }
-            />
-          </div>
-        ) : (
-          <div className="py-2 flex justify-center">
-            <IPhone17Mockup
-              src={iosSrc}
-              theme={theme}
-              alt={
-                lang === "ru"
-                  ? "Veil для iOS на iPhone 17"
-                  : "Veil for iOS on iPhone 17"
-              }
-            />
-          </div>
-        )}
+      <div className="w-full max-w-[1040px] mx-auto">
+        <div
+          className="rounded-[22px] sm:rounded-[28px] overflow-hidden"
+          style={{
+            boxShadow:
+              theme === "light"
+                ? "0 28px 64px -20px rgba(10, 14, 28, 0.24), 0 8px 20px -8px rgba(10, 14, 28, 0.12)"
+                : "0 32px 80px -20px rgba(0, 0, 0, 0.8)",
+          }}
+        >
+          <StageImage
+            src={currentSrc}
+            alt={currentAlt}
+            theme="dark"
+            aspectClass="aspect-[2400/980]"
+            surfaceClass="bg-[#0b0d14]"
+            imgClass="w-full h-full object-cover block"
+          />
+        </div>
       </div>
 
       {/* Minimal switcher below */}
