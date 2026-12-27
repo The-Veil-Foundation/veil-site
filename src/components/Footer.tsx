@@ -75,7 +75,19 @@ export function Footer() {
         </div>
 
         <div className="mt-12 pt-6 border-t border-[var(--border)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[12.5px] text-[var(--fg-faint)]">
-          <span>The Veil Foundation · GNU AGPLv3</span>
+          <span>
+            {lang === "ru"
+              ? "The Veil Foundation · Клиенты и ядро: GNU GPLv3 · Сайт: GNU AGPLv3"
+              : "The Veil Foundation · Clients & Core: GNU GPLv3 · Site: GNU AGPLv3"}
+          </span>
+          <a
+            href="https://github.com/The-Veil-Foundation/veil-site/blob/main/TRADEMARKS.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[var(--fg)] transition-colors"
+          >
+            {lang === "ru" ? "Товарные знаки" : "Trademarks"}
+          </a>
         </div>
       </div>
     </footer>

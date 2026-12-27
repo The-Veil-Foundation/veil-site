@@ -35,3 +35,11 @@ Optional environment variable on Vercel: `GITHUB_TOKEN` (increases GitHub Releas
 - [veil-ios](https://github.com/The-Veil-Foundation/veil-ios)
 - [veil-desktop](https://github.com/The-Veil-Foundation/veil-desktop)
 - [veil-core](https://github.com/The-Veil-Foundation/veil-core)
+
+## License
+
+Copyright (C) 2026 Daniil Shashimov.
+
+This website is licensed under **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)** — see [LICENSE](LICENSE).
+Veil client applications and `veil-core` are licensed under **GNU General Public License v3.0 or later (`GPL-3.0-or-later`)**.
+Brand and logo usage is governed by [TRADEMARKS.md](TRADEMARKS.md).

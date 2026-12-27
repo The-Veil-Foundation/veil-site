@@ -166,7 +166,7 @@ export function HomeClient({ releases }: { releases: ReleasesSnapshot }) {
             </div>
           </div>
           <div>
-            <div className="font-display text-[20px] sm:text-[23px] font-semibold tracking-tight">AGPLv3</div>
+            <div className="font-display text-[20px] sm:text-[23px] font-semibold tracking-tight">GPLv3</div>
             <div className="text-[13px] text-[var(--fg-muted)] mt-1.5">
               {lang === "ru" ? "Открытый код · 12 языков" : "Open source · 12 languages"}
             </div>
