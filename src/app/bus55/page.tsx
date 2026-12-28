@@ -5,8 +5,9 @@ import { Bus55Client } from "@/components/Bus55Client";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Расписание автобусов · 55, е143 (503), 67",
-  description: "Расписание автобусов № 55 (Крым), е143 / бывш. 503 (Тёплый Стан) и № 67 (Самара).",
+  title: "Расписание автобусов · 55, е143 (503), 67, 101 и 96 (Магнитошахтинск)",
+  description:
+    "Расписание автобусов № 55 (Крым), е143 / бывш. 503 (Тёплый Стан), № 67 (Самара), а также № 101 и № 96 (Магнитошахтинск).",
 };
 
 export default async function Bus55Page({

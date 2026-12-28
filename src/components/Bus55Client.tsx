@@ -3,10 +3,10 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, Bus, Clock, MapPin } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ArrowRight, Bus, Clock, MapPin } from "lucide-react";
 import { useSite } from "./SiteProvider";
 
-export type RouteId = "55" | "503" | "67";
+export type RouteId = "55" | "503" | "67" | "101" | "96";
 type DirectionIndex = 0 | 1;
 
 interface BusRouteData {
@@ -18,6 +18,7 @@ interface BusRouteData {
   timezone: string;
   cityLabel: { ru: string; en: string };
   carrier: { ru: string; en: string };
+  notice?: { ru: string; en: string };
   directions: [
     { label: { ru: string; en: string }; times: string[] },
     { label: { ru: string; en: string }; times: string[] },
@@ -180,13 +181,110 @@ const ROUTES: Record<RouteId, BusRouteData> = {
     mapsUrl: "https://yandex.ru/maps/51/samara/routes/bus_67/",
     gisUrl: "https://2gis.ru/samara/search/%D0%B0%D0%B2%D1%82%D0%BE%D0%B1%D1%83%D1%81%2067",
   },
+  "101": {
+    id: "101",
+    badge: "101",
+    tabLabel: { ru: "101 · Магнитошахтинск", en: "101 · Magnitoshakhtinsk" },
+    title: { ru: "Автобус № 101 · Магнитошахтинск", en: "Bus #101 · Magnitoshakhtinsk" },
+    subtitle: {
+      ru: "Магнитошахтинская область: Автовокзал ↔ п. Углешахтинск (через Внешний лес и КПП-3). Только в светлое время суток 06:00 – 18:30, интервал ~40 минут.",
+      en: "Magnitoshakhtinsk Oblast: Bus Station ↔ Ugleshakhtinsk (via Outer Forest & Checkpoint-3). Daylight hours only 06:00 – 18:30, ~40 min interval.",
+    },
+    timezone: "Asia/Yekaterinburg",
+    cityLabel: { ru: "Магнитошахтинск", en: "Magnitoshakhtinsk" },
+    carrier: {
+      ru: "МУП «МагнитошахтинскАвтоТранс» · при сопровождении МЧС (Антиакратическое формирование)",
+      en: "MagnitoshakhtinskAvtoTrans · EMERCOM Anti-Acratic Escort",
+    },
+    notice: {
+      ru: "Предписание МЧС Магнитошахтинской области: после 18:30 движение через Внешний лес приостановлено. При обнаружении оплетая или жердяя у обочины не выходите на промежуточных остановках и не открывайте окна.",
+      en: "Magnitoshakhtinsk EMERCOM advisory: transit through Outer Forest stops at 18:30. Do not disembark at intermediate stops or open windows if anomalies are sighted near the roadside.",
+    },
+    directions: [
+      {
+        label: { ru: "Автовокзал → п. Углешахтинск", en: "Bus Station → Ugleshakhtinsk" },
+        times: buildSchedule(6 * 60, 18 * 60, 40, "18:30"),
+      },
+      {
+        label: { ru: "п. Углешахтинск → Автовокзал", en: "Ugleshakhtinsk → Bus Station" },
+        times: buildSchedule(6 * 60 + 20, 18 * 60 + 20, 40),
+      },
+    ],
+    stopsForward: [
+      "Автовокзал «Магнитошахтинск»",
+      "Площадь Шахтёров",
+      "ДК «Металлург»",
+      "Улица Ленина, 42",
+      "Областная больница № 2",
+      "Штаб МЧС (отдел оповещения)",
+      "Промзона / Котельная № 7",
+      "КПП-3 «Периметр»",
+      "Опушка Внешнего леса (по требованию)",
+      "Поворот на с. Белое",
+      "Остановка «Жердяйка» (окна закрыть)",
+      "с. Задорное",
+      "Шахта «Северная-4»",
+      "п. Углешахтинск",
+    ],
+    mapsUrl: "https://yandex.ru/maps/?text=%D0%9C%D0%B0%D0%B3%D0%BD%D0%B8%D1%82%D0%BE%D1%88%D0%B0%D1%85%D1%82%D0%B8%D0%BD%D1%81%D0%BA",
+    gisUrl: "https://2gis.ru/search/%D0%9C%D0%B0%D0%B3%D0%BD%D0%B8%D1%82%D0%BE%D1%88%D0%B0%D1%85%D1%82%D0%B8%D0%BD%D1%81%D0%BA",
+  },
+  "96": {
+    id: "96",
+    badge: "96",
+    tabLabel: { ru: "96 · Северогорск — Трубы", en: "96 · Severogorsk — Truby" },
+    title: { ru: "Автобус № 96 · Магнитошахтинск", en: "Bus #96 · Magnitoshakhtinsk" },
+    subtitle: {
+      ru: "Магнитошахтинск: Ж/д вокзал ↔ г. Трубы (через Северогорск и КПП «Цитадель-2»). Ежедневно 05:45 – 19:15, интервал ~45 минут. После заката — только спецрейсы.",
+      en: "Magnitoshakhtinsk: Railway Station ↔ Truby (via Severogorsk & Citadel-2). Daily 05:45 – 19:15, ~45 min interval. Special escort only after dusk.",
+    },
+    timezone: "Asia/Yekaterinburg",
+    cityLabel: { ru: "Магнитошахтинск", en: "Magnitoshakhtinsk" },
+    carrier: {
+      ru: "АТП-4 Магнитошахтинской области (линия «Цитадель»)",
+      en: "ATP-4 Magnitoshakhtinsk Oblast (Citadel Line)",
+    },
+    notice: {
+      ru: "При срабатывании сирены акратической тревоги автобус следует без остановок до ближайшего укрытия МЧС. Посадка пассажиров выше 2,5 м с неестественно длинными конечностями запрещена.",
+      en: "During an acratic siren alert, the bus proceeds non-stop to the nearest EMERCOM shelter. Boarding passengers taller than 2.5 m with unusually long limbs is prohibited.",
+    },
+    directions: [
+      {
+        label: { ru: "Ж/д вокзал → г. Трубы", en: "Railway Stn → Truby" },
+        times: buildSchedule(5 * 60 + 45, 19 * 60 + 15, 45),
+      },
+      {
+        label: { ru: "г. Трубы → Ж/д вокзал", en: "Truby → Railway Stn" },
+        times: buildSchedule(6 * 60 + 10, 19 * 60 + 10, 45),
+      },
+    ],
+    stopsForward: [
+      "Ж/д вокзал Магнитошахтинск",
+      "Центральный рынок",
+      "Поликлиника № 1",
+      "Микрорайон «Заводской»",
+      "Телевышка (резервный канал МЧС)",
+      "Пост наблюдения № 9",
+      "Северогорский переезд",
+      "г. Северогорск (площадь)",
+      "СНТ «Оплетай»",
+      "КПП «Цитадель-2»",
+      "ТЭЦ-3 (градирни)",
+      "Промбаза «Укромная»",
+      "г. Трубы (конечная)",
+    ],
+    mapsUrl: "https://yandex.ru/maps/?text=%D0%9C%D0%B0%D0%B3%D0%BD%D0%B8%D1%82%D0%BE%D1%88%D0%B0%D1%85%D1%82%D0%B8%D0%BD%D1%81%D0%BA",
+    gisUrl: "https://2gis.ru/search/%D0%9C%D0%B0%D0%B3%D0%BD%D0%B8%D1%82%D0%BE%D1%88%D0%B0%D1%85%D1%82%D0%B8%D0%BD%D1%81%D0%BA",
+  },
 };
 
-const ROUTE_ORDER: RouteId[] = ["55", "503", "67"];
+const ROUTE_ORDER: RouteId[] = ["55", "503", "67", "101", "96"];
 
 function parseRoute(val?: string | null): RouteId {
   if (val === "503" || val === "e143" || val === "е143") return "503";
   if (val === "67") return "67";
+  if (val === "101" || val === "msh" || val === "msh101" || val === "magnitoshakhtinsk") return "101";
+  if (val === "96" || val === "msh96") return "96";
   return "55";
 }
 
@@ -254,16 +352,18 @@ export function Bus55Client({ initialRoute }: { initialRoute?: string | null }) 
   return (
     <div className="veil-container py-14 sm:py-20 space-y-10 max-w-4xl">
       <div className="space-y-5">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-[13.5px] text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors"
-        >
-          <ArrowLeft size={14} />
-          <span>{lang === "ru" ? "На главную" : "Back to home"}</span>
-        </Link>
+        <div>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-[13.5px] text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors"
+          >
+            <ArrowLeft size={14} />
+            <span>{lang === "ru" ? "На главную" : "Back to home"}</span>
+          </Link>
+        </div>
 
         {/* Route selector */}
-        <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
+        <div className="flex w-fit max-w-full flex-wrap gap-1 p-1 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
           {ROUTE_ORDER.map((id) => {
             const item = ROUTES[id];
             const active = routeId === id;
@@ -274,6 +374,9 @@ export function Bus55Client({ initialRoute }: { initialRoute?: string | null }) 
                 onClick={() => {
                   setRouteId(id);
                   setDirIdx(0);
+                  if (typeof window !== "undefined") {
+                    window.history.replaceState(null, "", `/bus55?route=${id}`);
+                  }
                 }}
                 className={`px-3.5 py-1.5 rounded-lg text-[13px] transition-colors cursor-pointer ${
                   active
@@ -299,6 +402,13 @@ export function Bus55Client({ initialRoute }: { initialRoute?: string | null }) 
         <p className="text-[15.5px] text-[var(--fg-muted)] leading-relaxed">
           {lang === "ru" ? route.subtitle.ru : route.subtitle.en}
         </p>
+
+        {route.notice ? (
+          <div className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/[0.06] px-4 py-3 text-[13.5px] leading-relaxed text-[var(--fg-muted)]">
+            <AlertTriangle size={16} className="mt-0.5 shrink-0 text-amber-400" />
+            <span>{lang === "ru" ? route.notice.ru : route.notice.en}</span>
+          </div>
+        ) : null}
       </div>
 
       {/* Live status + direction toggle */}
