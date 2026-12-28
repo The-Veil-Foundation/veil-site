@@ -408,7 +408,9 @@ export function HomeClient({ releases }: { releases: ReleasesSnapshot }) {
               {lang === "ru" ? "Расписание автобусов" : "Bus schedules"}
             </h2>
             <p className="text-[14px] text-[var(--fg-muted)]">
-              {lang === "ru" ? "Крым · Москва · Самара" : "Crimea · Moscow · Samara"}
+              {lang === "ru"
+                ? "Крым · Москва · Самара · Магнитошахтинск"
+                : "Crimea · Moscow · Samara · Magnitoshakhtinsk"}
             </p>
           </div>
 
@@ -478,6 +480,46 @@ export function HomeClient({ releases }: { releases: ReleasesSnapshot }) {
                     </div>
                     <div className="text-[12.5px] text-[var(--fg-muted)] truncate">
                       {lang === "ru" ? "Ж/д вокзал ↔ Крутые Ключи (МЕГА)" : "Railway Stn ↔ Krutye Klyuchi (MEGA)"}
+                    </div>
+                  </div>
+                </div>
+                <ArrowRight size={18} className="shrink-0 text-[var(--fg-muted)] group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+
+              <Link
+                href="/bus55?route=101"
+                className="group veil-panel rounded-2xl px-5 py-4 flex items-center justify-between gap-4 hover:border-[var(--fg-faint)] transition-colors"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <span className="flex h-11 px-2.5 shrink-0 items-center justify-center rounded-xl bg-[var(--surface-2)] border border-[var(--border)] font-display text-[15px] font-bold">
+                    101
+                  </span>
+                  <div className="min-w-0">
+                    <div className="font-medium text-[15px] truncate">
+                      {lang === "ru" ? "Автобус 101 · Магнитошахтинск" : "Bus 101 · Magnitoshakhtinsk"}
+                    </div>
+                    <div className="text-[12.5px] text-[var(--fg-muted)] truncate">
+                      {lang === "ru" ? "Автовокзал ↔ Углешахтинск · до 18:30" : "Bus Station ↔ Ugleshakhtinsk · till 18:30"}
+                    </div>
+                  </div>
+                </div>
+                <ArrowRight size={18} className="shrink-0 text-[var(--fg-muted)] group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+
+              <Link
+                href="/bus55?route=96"
+                className="group veil-panel rounded-2xl px-5 py-4 flex items-center justify-between gap-4 hover:border-[var(--fg-faint)] transition-colors"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--surface-2)] border border-[var(--border)] font-display text-[17px] font-bold">
+                    96
+                  </span>
+                  <div className="min-w-0">
+                    <div className="font-medium text-[15px] truncate">
+                      {lang === "ru" ? "Автобус 96 · Магнитошахтинск" : "Bus 96 · Magnitoshakhtinsk"}
+                    </div>
+                    <div className="text-[12.5px] text-[var(--fg-muted)] truncate">
+                      {lang === "ru" ? "Ж/д вокзал ↔ г. Трубы (Цитадель-2)" : "Railway Stn ↔ Truby (Citadel-2)"}
                     </div>
                   </div>
                 </div>
