@@ -25,7 +25,6 @@ export function ProtocolsClient({ releases }: { releases: ReleasesSnapshot }) {
     { id: "modern", label: { en: "Modern", ru: "Современные" } },
     { id: "quic", label: { en: "QUIC", ru: "QUIC" } },
     { id: "classic", label: { en: "Classic", ru: "Классические" } },
-    { id: "mesh", label: { en: "Mesh", ru: "Mesh" } },
   ];
 
   return (

@@ -1,7 +1,7 @@
 export interface ProtocolSpec {
   id: string;
   name: string;
-  category: "modern" | "quic" | "classic" | "mesh";
+  category: "modern" | "quic" | "classic";
   tcp: string;
   udp: string;
   transports: string;
@@ -103,18 +103,6 @@ export const PROTOCOLS: ProtocolSpec[] = [
     summary: {
       en: "Fast, stateless cipher tunnel including modern Shadowsocks 2022 specs.",
       ru: "Быстрый шифрованный туннель с поддержкой AEAD и современного стандарта Shadowsocks 2022.",
-    },
-  },
-  {
-    id: "yggdrasil",
-    name: "Yggdrasil",
-    category: "mesh",
-    tcp: "200::/7 mesh",
-    udp: "Full",
-    transports: "v0.5 Ironwood, TCP/TLS/WS/WSS/QUIC peers, dialerProxy",
-    summary: {
-      en: "End-to-end encrypted IPv6 mesh routing built right into veil-core.",
-      ru: "Сквозная зашифрованная IPv6 mesh-сеть, встроенная прямо в ядро veil-core.",
     },
   },
   {
