@@ -19,6 +19,9 @@ export const metadata: Metadata = {
   },
   description:
     "Free open-source VPN client powered by veil-core (Rust). Paste a subscription, pick a server, and connect. VLESS, REALITY, Hysteria2, TUIC v5, WireGuard, AnyTLS, Trojan, VMess, Shadowsocks.",
+  authors: [{ name: "The Veil Foundation", url: "https://github.com/The-Veil-Foundation" }],
+  creator: "The Veil Foundation",
+  publisher: "The Veil Foundation",
   icons: {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/apple-touch-icon.png" }],
